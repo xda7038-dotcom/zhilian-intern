@@ -15,10 +15,10 @@ const AiAssistant = {
 
   // ---- 默认配置 ----
   _defaultConfig: {
-    provider: 'openai',      // openai | custom
-    apiUrl: '',              // API endpoint
-    apiKey: '',              // API Key
-    model: 'gpt-3.5-turbo', // 模型名
+    provider: 'deepseek',                    // deepseek | openai | custom
+    apiUrl: 'https://api.deepseek.com/v1/chat/completions',  // API endpoint
+    apiKey: '',                                              // API Key（生产环境由后端代理调用）
+    model: 'deepseek-v4-flash',             // 模型名
     systemPrompt: '你是智链实习平台的AI助手，帮助用户解答实习、求职、平台使用等相关问题。请用中文回答。',
     maxTokens: 2048,
     temperature: 0.7,
@@ -515,7 +515,7 @@ const AiAssistant = {
 
           <div class="form-group">
             <label class="form-label">API 地址 <span style="color:var(--gray-400);font-size:11px">（完整 URL，含路径）</span></label>
-            <input class="form-input" id="aiApiUrl" placeholder="https://api.openai.com/v1/chat/completions"
+            <input class="form-input" id="aiApiUrl" placeholder="https://api.deepseek.com/v1/chat/completions"
               value="${cfg.apiUrl || ''}">
           </div>
 
@@ -533,8 +533,8 @@ const AiAssistant = {
 
           <div class="form-group">
             <label class="form-label">模型名称</label>
-            <input class="form-input" id="aiModel" placeholder="gpt-3.5-turbo"
-              value="${cfg.model || 'gpt-3.5-turbo'}">
+            <input class="form-input" id="aiModel" placeholder="deepseek-v4-flash"
+              value="${cfg.model || 'deepseek-v4-flash'}">
           </div>
         </div>
 
@@ -599,7 +599,7 @@ const AiAssistant = {
 
     const presets = {
       openai:    { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-3.5-turbo' },
-      deepseek:  { url: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
+      deepseek:  { url: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-v4-flash' },
       zhipu:     { url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', model: 'glm-4-flash' },
       moonshot:  { url: 'https://api.moonshot.cn/v1/chat/completions', model: 'moonshot-v1-8k' },
       custom:    { url: '', model: '' },
@@ -616,10 +616,10 @@ const AiAssistant = {
     const temperature = tempSlider ? (parseInt(tempSlider.value) / 100) : 0.7;
 
     const config = {
-      provider: document.getElementById('aiProvider')?.value || 'openai',
+      provider: document.getElementById('aiProvider')?.value || 'deepseek',
       apiUrl: document.getElementById('aiApiUrl')?.value?.trim() || '',
       apiKey: document.getElementById('aiApiKey')?.value?.trim() || '',
-      model: document.getElementById('aiModel')?.value?.trim() || 'gpt-3.5-turbo',
+      model: document.getElementById('aiModel')?.value?.trim() || 'deepseek-v4-flash',
       systemPrompt: document.getElementById('aiSystemPrompt')?.value?.trim() || this._defaultConfig.systemPrompt,
       maxTokens: parseInt(document.getElementById('aiMaxTokens')?.value) || 2048,
       temperature: temperature,

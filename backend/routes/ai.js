@@ -21,7 +21,7 @@ router.post('/chat', auth, async (req, res) => {
     // 优先使用环境变量中的配置（安全），否则用前端传来的配置
     const apiUrl    = process.env.AI_API_URL    || config?.apiUrl;
     const apiKey    = process.env.AI_API_KEY    || config?.apiKey;
-    const model     = process.env.AI_MODEL      || config?.model || 'gpt-3.5-turbo';
+    const model     = process.env.AI_MODEL      || config?.model || 'deepseek-v4-flash';
     const systemMsg = config?.systemPrompt || '你是智链实习平台的AI助手，帮助用户解答实习、求职、平台使用等相关问题。请用中文回答。';
     const maxTokens = parseInt(config?.maxTokens) || 2048;
     const temperature = parseFloat(config?.temperature) || 0.7;

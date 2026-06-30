@@ -7,13 +7,12 @@
 // =============================================
 
 const ApiConfig = {
-  // ---- 后端接口地址 ----
-  //   自动检测：通过 HTTP 访问时走真实 API（同源 /api/v1）
-  //             通过 file:// 打开时走 Mock 模式（localStorage）
+  // ---- 后端接口地址，设为 '' 则自动进入 MOCK 模式 ----
+  // 自动检测：本地文件/localhost → Mock；生产环境 → 真实 API
   BASE_URL: (function() {
-    if (window.location.protocol === 'file:') return '';           // 本地文件 → Mock
-    if (window.location.hostname === 'localhost') return '';       // 本地开发 → Mock（可手动改）
-    return '/api/v1';                                              // 生产环境 → 真实 API
+    if (window.location.protocol === 'file:') return '';       // 本地文件 → Mock
+    if (window.location.hostname === 'localhost') return '';    // 本地开发 → Mock
+    return '/api/v1';                                           // 生产环境 → 真实 API
   })(),
 
   // ---- 请求超时（毫秒）----
