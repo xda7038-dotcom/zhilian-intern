@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智链实习 · AI匹配平台</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+<div id="app">
+  <!-- 顶部导航 -->
+  <nav class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">智链实习</span>
+        <span class="brand-tag">AI匹配平台</span>
+      </div>
+      <div class="portal-tabs" id="portalTabs">
+        <button class="ptab active" data-portal="student">学生工作台</button>
+        <button class="ptab" data-portal="school">校方管理</button>
+        <button class="ptab" data-portal="company">企业后台</button>
+        <button class="ptab" data-portal="platform">平台运营</button>
+      </div>
+      <div class="topbar-right">
+        <span class="ai-badge">⚡ AI引擎运行中</span>
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar" id="userAvatar">张</div>
+          <div class="avatar-dropdown" id="avatarDropdown" style="display:none">
+            <div class="avatar-dropdown-header">
+              <div class="avatar-dropdown-name" id="dropdownName">--</div>
+              <div class="avatar-dropdown-role" id="dropdownRole">--</div>
+            </div>
+            <div class="avatar-dropdown-menu">
+              <button class="avatar-dropdown-item" onclick="App.openProfile()">
+                <span>👤</span> 个人资料
+              </button>
+              <button class="avatar-dropdown-item" onclick="App.logout()">
+                <span>🚪</span> 退出登录
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="main-content" id="mainContent">
+    <!-- 各portal通过JS注入 -->
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/student.js"></script>
+<script src="js/school.js"></script>
+<script src="js/company.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

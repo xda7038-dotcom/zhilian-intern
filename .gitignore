@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.db
+data/
+npm-debug.log*
+.DS_Store
+deploy/
+.npm-cache/
+.codebuddy/
+.workbuddy/
+server-static.js
+_extract_docx.js
